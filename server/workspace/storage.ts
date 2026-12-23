@@ -1,5 +1,9 @@
 import { resolve } from "node:path"
 
 export function workspaceDirectory() {
-  return resolve(process.env.MEHUR_DATA_DIR || ".mehur")
+  const configuredDirectory = process.env.MEHUR_DATA_DIR
+
+  return configuredDirectory
+    ? resolve(/* turbopackIgnore: true */ configuredDirectory)
+    : resolve(process.cwd(), ".mehur")
 }
