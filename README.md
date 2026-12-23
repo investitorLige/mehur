@@ -1,21 +1,27 @@
-# Next.js template
+# Mehur
 
-This is a Next.js template with shadcn/ui.
+Mehur is the successor to Chachkalica, a self-hosted workspace for annotation,
+datasets, training, and evaluation.
 
-## Adding components
+## Local development
 
-To add components to your app, run the following command:
-
-```bash
-npx shadcn@latest add button
+```sh
+npm ci
+npm run dev
 ```
 
-This will place the ui components in the `components` directory.
+Open [Mehur](http://localhost:3000). This first backend slice runs on loopback
+and stores project records under `.mehur/projects/`. Set `MEHUR_DATA_DIR` to
+an absolute path to use another local data directory.
 
-## Using components
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /api/projects` | List local projects by slug |
+| `POST /api/projects` | Create a project from a JSON object with `name` and `slug` |
+| `GET /api/settings` | Read workspace mode and Data Machine status |
 
-To use the components in your app, import them as follows:
+Data Machine is optional. This slice exposes its unconfigured state and uses
+local storage. Connection setup and migration from Chachkalica are pending.
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+Route handlers live under `app/api/`. Project persistence and workspace paths
+live under `server/`.
